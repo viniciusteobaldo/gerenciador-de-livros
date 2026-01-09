@@ -1,0 +1,502 @@
+:root {
+  --navy-dark: #211F42;
+  --navy-low: #030213;
+  --gray-100: #F3F3F5;
+  --gray-200: #E1E1E6;
+  --gray-300: #D1D5DC;
+  --gray-400: #717182;
+  --gray-500: #0A0A0A;
+  --overlay: rgb(0, 0, 0, 50%);
+  --white: #ffffff;
+  --blue-base: #193CB8;
+  --yellow-bright: #FDC700;
+  --red-bright: #D4183D;
+  --yellow-base: #894B00;
+  --green-base: #016630;
+  --yellow-light: #FEF9C2;
+  --blue-light: #DBEAFE;
+  --green-light: #DCFCE7;
+
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  height: 100%;
+}
+
+header {
+  margin-bottom: 32px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+header .logoAndAddBook {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.header-title {
+  margin: 2rem 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title h1 {
+  font-size: 1rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+header button {
+  background-color: var(--navy-low);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background .3s
+}
+
+header button:hover {
+  cursor: pointer;
+  background-color: var(--navy-dark);
+}
+
+#formSearch {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.input-icon {
+  position: relative;
+  padding-left: 24px;
+  background-color: var(--gray-100);
+  border-radius: 8px;
+  flex: 1 1 200px;
+}
+
+.input-icon input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--gray-100);
+  outline: none;
+}
+
+.input-icon img {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+}
+
+#formSearch select {
+  flex: 0 0 150px;
+}
+
+@media (max-width: 500px) {
+  #formSearch select {
+    flex: 1 1 100%;
+  }
+}
+
+select {
+  width: 100%;
+  background-color: var(--gray-100);
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+}
+
+.notBooks {
+  color: red;
+  margin: 2rem 0;
+  color: var(--gray-400);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.books-grid {
+  margin: 3rem 0;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 6px
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--gray-100);
+  outline: none;
+}
+
+/* ===== Modal base ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+}
+
+/* Overlay*/
+.modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  top: 0;
+  left: 0;
+}
+
+/* Conteúdo do modal */
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: #fff;
+  width: 90%;
+  max-width: 450px;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Inputs e selects */
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.modal-content textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Botões */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-cancelar {
+  background: var(--gray-200);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-adicionar {
+  background: var(--navy-low);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-cancelar:hover {
+  background: #c9c9c9;
+}
+
+.btn-adicionar:hover {
+  background: #43a047;
+}
+
+/* ===== Classe para mostrar o modal ===== */
+.modal.show {
+  display: block;
+}
+
+
+/* Estatísticas */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-content: center;
+  gap: 16px;
+  margin: 1rem 0;
+}
+
+@media(max-width: 500px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat-card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-200);
+  width: 100%;
+  height: 90px;
+  flex: 0 1 235px;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-number {
+  color: var(--gray-500);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.stat-label {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1, 5;
+  color: var(--gray-400);
+}
+
+/* Lista de livros */
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media(max-width: 500px) {
+  .books-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.book-card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-200);
+  padding: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 16px;
+}
+
+.book-image {
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  object-fit: cover;
+  display: flex;
+}
+
+.book-image img {
+  object-fit: cover;
+  vertical-align: middle;
+  width: 100%;
+}
+
+.book-title {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+.book-author {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  color: var(--gray-400);
+}
+
+.book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.book-status {
+  width: max-content;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.book-status.status-lido {
+  color: var(--green-base);
+  background-color: var(--green-light);
+}
+
+.book-status.status-lendo {
+  color: var(--yellow-base);
+  background-color: var(--yellow-light);
+}
+
+.book-status.status-quero-ler {
+  color: var(--blue-base);
+  background-color: var(--blue-light);
+}
+
+.book-description {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--gray-400);
+  width: 100%;
+  word-break: break-all;
+  overflow-y: hidden;
+}
+
+.book-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.book-actions button {
+  cursor: pointer;
+  border: 1px solid var(--gray-200);
+  background-color: var(--white);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-edit {
+  color: var(--gray-500);
+}
+
+.btn-delete {
+  color: var(--red-bright);
+}
+
+/* ===== Avaliação por estrelas ===== */
+/* Wrapper estrelas + botão */
+.rating-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Estrelas */
+.rating {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 4px;
+}
+
+.rating input {
+  display: none;
+}
+
+.rating label {
+  font-size: 28px;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Hover */
+.rating label:hover,
+.rating label:hover~label {
+  color: #ffc107;
+}
+
+/* Selecionado */
+.rating input:checked~label {
+  color: #ffc107;
+}
+
+.book-rating {
+  color: #ffc107;
+}
+
+/* Botão limpar */
+.btn-clear-rating {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-clear-rating {
+  border: 0;
+  background-color: inherit;
+  color: var(--gray-400);
+
+}
+
+.btn-clear-rating:hover {
+  background: #f5f5f5;
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de Livros</title>
+  <link rel="icon" type="image/png" href="assets/img/icons/open-book.svg">
+  <!-- Fontes -->
+  <link rel=" preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="logoAndAddBook">
+        <div class="header-title">
+          <img src="assets/img/icons/open-book.svg" width="32" alt="Ícone de livro aberto">
+          <h1>Minha Biblioteca</h1>
+        </div>
+
+        <button id="btnAddBook" type="button" aria-label="Adicionar um novo livro">
+          <img src="assets/img/icons/plus.svg" width="16" alt="" aria-hidden="true">
+          Adicionar Livro
+        </button>
+      </div>
+
+      <!-- Estatísticas -->
+      <section class="stats">
+        <div class="stat-card">
+          <span class="stat-number">5</span>
+          <span class="stat-label">Total</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">2</span>
+          <span class="stat-label">Quero ler</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">2</span>
+          <span class="stat-label">Lendo</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">1</span>
+          <span class="stat-label">Lidos</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Filtros -->
+      <section class="filters">
+        <form id="formSearch" onsubmit="event.preventDefault()">
+
+          <div class="input-icon">
+            <img src="assets/img/icons/search.svg" width="16" alt="" aria-hidden="true">
+            <input type="search" name="search" id="searchInput" placeholder="Buscar por título ou autor...">
+          </div>
+
+          <select name="status" id="filterStatus">
+            <option value="" selected>Todos os status</option>
+            <option value="quero-ler">Quero ler</option>
+            <option value="lendo">Lendo</option>
+            <option value="lido">Lido</option>
+          </select>
+
+        </form>
+      </section>
+
+      <!-- Lista de livros -->
+      <p class="notBooks" role="status">Nenhum livro adicionado ainda. Comece adicionando seu primeiro livro!</p>
+      <section class="books-grid">
+        <!-- Cards de livros serão inseridos aqui dinamicamente -->
+      </section>
+    </div>
+
+    <div id="addLivro" class="modal" aria-hidden="true">
+      <div class="modal-overlay"></div>
+
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+        <h3 id="tituloModal">Adicionar Livro</h3>
+
+        <form id="formAddLivro">
+          <label for="titulo">Título*</label>
+          <input id="titulo" type="text" placeholder="Digite o título do livro" required>
+
+          <label for="autor">Autor*</label>
+          <input id="autor" type="text" placeholder="Digite o nome do autor" required>
+
+          <label for="imagem">URL da imagem</label>
+          <input id="imagem" type="text" placeholder="URL da capa do livro (opcional)">
+
+          <label for="status">Status*</label>
+          <select id="status" required>
+            <option value="quero-ler">Quero ler</option>
+            <option value="lendo">Lendo</option>
+            <option value="lido">Lido</option>
+          </select>
+
+          <label>Avaliação*</label>
+
+          <div class="rating-wrapper" id="ratingWrapper">
+            <div class="rating" role="radiogroup" aria-label="Avaliação do livro">
+              <input type="radio" id="star5" name="avaliacao" value="5">
+              <label for="star5" title="5 estrelas">★</label>
+
+              <input type="radio" id="star4" name="avaliacao" value="4">
+              <label for="star4" title="4 estrelas">★</label>
+
+              <input type="radio" id="star3" name="avaliacao" value="3">
+              <label for="star3" title="3 estrelas">★</label>
+
+              <input type="radio" id="star2" name="avaliacao" value="2">
+              <label for="star2" title="2 estrelas">★</label>
+
+              <input type="radio" id="star1" name="avaliacao" value="1">
+              <label for="star1" title="1 estrela">★</label>
+            </div>
+
+            <button type="button" class="btn-clear-rating" id="btnClearRating">
+              Limpar
+            </button>
+          </div>
+
+          <label for="comentario">Comentário</label>
+          <textarea id="comentario" placeholder="Suas anotações sobre o livro (opcional)"></textarea>
+
+          <div class="modal-buttons">
+            <button class="button btn-cancelar" type="button">Cancelar</button>
+            <button class="button btn-adicionar" type="submit">Adicionar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+
+  <script type="module" src="./js/app.js"></script>
+
+</body>
+
+</html>
